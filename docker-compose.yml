@@ -1,14 +1,18 @@
-version: '3.9'
+version: "3.9"
 
 services:
   kitchen-recipe-calculator:
-    build: .
-    container_name: kitchen_recipe_calculator
+    image: node:20-alpine
+    container_name: kitchen-recipe-calculator
+    working_dir: /app
     ports:
-      - "3000:3000"
-    volumes:
-      - .:/app
-      - /app/node_modules
-    environment:
-      - CHOKIDAR_USEPOLLING=true
+      - "8080:3000"
     restart: unless-stopped
+
+    command: >
+      sh -c "
+      apk add --no-cache git &&
+      git clone https://github.com/shyjuissac/Kitchen-Recipe-Calculator-2.git . &&
+      npm install &&
+      npm start
+      "
